@@ -45,6 +45,8 @@ jobs:
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: ./gradlew --no-daemon --stacktrace assembleDebug assembleRelease
+      - name: Build debug APK
+        run: ./gradlew --no-daemon --stacktrace assembleDebug
 
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v7
