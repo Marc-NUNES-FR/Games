@@ -10,14 +10,16 @@ Cada jogo viverá em sua própria pasta com o seu README, os seus fontes e a sua
 
 ## 🚀 CI
 
-Workflows do GitHub Actions (retirados de [Calculator](https://github.com/Marc-NUNES-FR/Calculator)):
+Os 9 workflows retirados de [Calculator](https://github.com/Marc-NUNES-FR/Calculator):
 
-- `greetings.yml` — dá as boas-vindas aos novos contribuidores (issues e PRs)
-- `cleanup-workflow-runs.yml` — purga dos runs antigos de workflows (manual)
-- `cleanup-merged-pr-branches.yml` — eliminação das branches de PRs mesclados (manual)
-- `night-maintenance.yml` — executa as duas limpezas todas as noites às 2h00 UTC
+- `build-apk.yml` — build de APK debug + release a cada push/PR (artifacts `games-*-apk`)
+- `release-apk.yml` — release (APK + arquivos `Games-<tag>`) em tags `v*`
+- `backup-apk.yml` — backup noturno do APK debug na branch `backup`
+- `night-maintenance.yml` — orquestração das tarefas noturnas (2h00 UTC)
+- `cleanup-workflow-runs.yml` / `cleanup-merged-pr-branches.yml` / `greetings.yml`
+- `crowdin-sync.yml` / `crowdin-unapprove.yml` — exigem um `crowdin.yml` e o secret `CROWDIN_PERSONAL_TOKEN` antes da ativação
 
-Os workflows de build/release APK não estão instalados: este repositório ainda não contém um projeto Android. Eles serão adicionados quando o primeiro jogo baseado em Gradle chegar.
+Pré-requisitos para que tudo fique verde: um projeto Android Gradle na raiz (workflows build/release/backup) e um `crowdin.yml` + o secret `CROWDIN_PERSONAL_TOKEN` (workflows Crowdin).
 
 ## 📄 Licença
 

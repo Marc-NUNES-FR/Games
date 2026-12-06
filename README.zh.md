@@ -10,14 +10,16 @@
 
 ## 🚀 CI
 
-GitHub Actions 工作流（取自 [Calculator](https://github.com/Marc-NUNES-FR/Calculator)）：
+取自 [Calculator](https://github.com/Marc-NUNES-FR/Calculator) 的全部 9 个工作流：
 
-- `greetings.yml` — 欢迎新贡献者（issue 和 PR）
-- `cleanup-workflow-runs.yml` — 清理旧的 workflow 运行记录（手动）
-- `cleanup-merged-pr-branches.yml` — 删除已合并 PR 的分支（手动）
-- `night-maintenance.yml` — 每天凌晨 2:00（UTC）自动执行上述两项清理
+- `build-apk.yml` — 每次推送/PR 时构建 debug + release APK（artifact `games-*-apk`）
+- `release-apk.yml` — 在 `v*` 标签上发布（APK + `Games-<tag>` 归档）
+- `backup-apk.yml` — 每晚将 debug APK 备份到 `backup` 分支
+- `night-maintenance.yml` — 夜间任务编排（2:00 UTC）
+- `cleanup-workflow-runs.yml` / `cleanup-merged-pr-branches.yml` / `greetings.yml`
+- `crowdin-sync.yml` / `crowdin-unapprove.yml` — 激活前需要 `crowdin.yml` 和 secret `CROWDIN_PERSONAL_TOKEN`
 
-尚未安装 APK 构建/发布工作流：本仓库还没有 Android 项目。等第一个基于 Gradle 的游戏加入后就会添加。
+要让一切保持绿色，需要：根目录下有 Android Gradle 项目（build/release/backup 工作流），以及 `crowdin.yml` + secret `CROWDIN_PERSONAL_TOKEN`（Crowdin 工作流）。
 
 ## 📄 许可证
 

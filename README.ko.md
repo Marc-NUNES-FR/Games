@@ -10,14 +10,16 @@
 
 ## 🚀 CI
 
-GitHub Actions 워크플로 ([Calculator](https://github.com/Marc-NUNES-FR/Calculator)에서 가져옴):
+[Calculator](https://github.com/Marc-NUNES-FR/Calculator)에서 가져온 전체 9개 워크플로:
 
-- `greetings.yml` — 처음 기여하는 분들께 환영 인사 (issue 및 PR)
-- `cleanup-workflow-runs.yml` — 오래된 워크플로 실행 기록 정리 (수동)
-- `cleanup-merged-pr-branches.yml` — 병합된 PR 브랜치 삭제 (수동)
-- `night-maintenance.yml` — 매일 밤 2:00(UTC)에 두 정리 작업 실행
+- `build-apk.yml` — 모든 push/PR마다 debug + release APK 빌드 (artifact `games-*-apk`)
+- `release-apk.yml` — `v*` 태그에서 릴리스 (APK + `Games-<tag>` 아카이브)
+- `backup-apk.yml` — 매일 밤 debug APK를 `backup` 브랜치에 백업
+- `night-maintenance.yml` — 야간 작업 오케스트레이션 (2:00 UTC)
+- `cleanup-workflow-runs.yml` / `cleanup-merged-pr-branches.yml` / `greetings.yml`
+- `crowdin-sync.yml` / `crowdin-unapprove.yml` — 활성화 전에 `crowdin.yml`과 secret `CROWDIN_PERSONAL_TOKEN` 필요
 
-APK 빌드/릴리스 워크플로는 설치되어 있지 않습니다: 이 저장소에는 아직 Android 프로젝트가 없습니다. Gradle 기반의 첫 게임이 추가될 때 함께 추가할 예정입니다.
+모든 워크플로를 초록색으로 유지하려면: 루트에 Android Gradle 프로젝트(build/release/backup 워크플로)와 `crowdin.yml` + secret `CROWDIN_PERSONAL_TOKEN`(Crowdin 워크플로)이 필요합니다.
 
 ## 📄 라이선스
 
